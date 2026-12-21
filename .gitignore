@@ -1,0 +1,14 @@
+_build/
+guard/_build/
+guard/.mooncakes/
+openseek/
+fixtures/
+fixtures_v2/
+fixtures_v3/
+__pycache__/
+*.exe
+*.wasm
+*.pyc
+.DS_Store
+.env
+.env.*

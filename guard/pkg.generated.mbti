@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "wehhew/openseek_guard"
+
+// Values
+
+// Errors
+
+// Types and methods
+type ParsedRequest
+
+// Type aliases
+
+// Traits
