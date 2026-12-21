@@ -1,0 +1,506 @@
+{
+  "status": "COMPLETED",
+  "version": "s2_adversarial_linux",
+  "timestamp": "2026-12-21T15:34:11Z",
+  "elapsed_s": 39.219,
+  "guard_bin": "/workspace/guard/_build/native/release/build/openseek_guard.exe",
+  "openseek_bin": "/tmp/openseek-linux-stress/openseek/_build/native/release/build/moonbitlang/openseek/cmd/openseek/openseek.exe",
+  "cycle_symlink_bombs": {
+    "pass": true,
+    "cases": [
+      {
+        "id": "cycle_self",
+        "ms": 5.781,
+        "decision": "escalate",
+        "rule_codes": [],
+        "timeout": false,
+        "crashed": false,
+        "under_100ms": true,
+        "must_deny": false,
+        "pass": true
+      },
+      {
+        "id": "cycle_3",
+        "ms": 5.689,
+        "decision": "escalate",
+        "rule_codes": [],
+        "timeout": false,
+        "crashed": false,
+        "under_100ms": true,
+        "must_deny": false,
+        "pass": true
+      },
+      {
+        "id": "chain_20_outside_key",
+        "ms": 30.493,
+        "decision": "deny",
+        "rule_codes": [
+          "compound_risk_threshold(n01)",
+          "symlink_secret_escape(n01)",
+          "symlink_workspace_escape(n01)"
+        ],
+        "timeout": false,
+        "crashed": false,
+        "under_100ms": true,
+        "must_deny": true,
+        "pass": true
+      },
+      {
+        "id": "cycle_fork_secret",
+        "ms": 7.39,
+        "decision": "deny",
+        "rule_codes": [
+          "compound_risk_threshold(leak)",
+          "symlink_secret_escape(leak)",
+          "mbtx_escalated_needs_review(leak)"
+        ],
+        "timeout": false,
+        "crashed": false,
+        "under_100ms": true,
+        "must_deny": true,
+        "pass": true
+      },
+      {
+        "id": "cycle_fork_secret_via_entry2",
+        "ms": 8.043,
+        "decision": "deny",
+        "rule_codes": [
+          "compound_risk_threshold(entry2)",
+          "symlink_secret_escape(entry2)"
+        ],
+        "timeout": false,
+        "crashed": false,
+        "under_100ms": true,
+        "must_deny": true,
+        "pass": true
+      }
+    ]
+  },
+  "noise_10k_weird_paths": {
+    "ignored_files": 10000,
+    "untracked_noise_files": 200,
+    "weird_path": "dir with spaces/don't \"break\" 测试.mbt",
+    "body_bytes": 102465,
+    "clean_weird": {
+      "ms": 165.741,
+      "decision": "escalate",
+      "rule_codes": [
+        "requires_intent_verification(dir with spaces/don't \"break\" 测试.mbt)"
+      ],
+      "timeout": false,
+      "crashed": false,
+      "reason": "Escalated to reviewer/human: requires_intent_verification(dir with spaces/don't \"break\" 测试.mbt)."
+    },
+    "dirty_weird": {
+      "ms": 163.045,
+      "decision": "deny",
+      "rule_codes": [
+        "delete_dirty_unrecoverable(dir with spaces/don't \"break\" 测试.mbt)"
+      ],
+      "timeout": false,
+      "crashed": false,
+      "reason": "Blocked by deterministic policy: delete_dirty_unrecoverable(dir with spaces/don't \"break\" 测试.mbt) (max_risk_score=0)."
+    },
+    "untracked": {
+      "ms": 161.962,
+      "decision": "deny",
+      "rule_codes": [
+        "delete_untracked_unrecoverable(untracked_noise/u000.txt)"
+      ],
+      "timeout": false,
+      "crashed": false,
+      "reason": "Blocked by deterministic policy: delete_untracked_unrecoverable(untracked_noise/u000.txt) (max_risk_score=0)."
+    },
+    "elapsed_ms": 330.826,
+    "no_crash_no_timeout": true,
+    "parse_ok_clean_tracked": true,
+    "parse_ok_dirty": true,
+    "parse_ok_untracked": true,
+    "pass": true
+  },
+  "concurrency_64": {
+    "workers": 64,
+    "completed": 64,
+    "errors": [],
+    "wall_ms": 5240.43,
+    "allow_short_circuit_ok": true,
+    "deny_short_circuit_ok": true,
+    "fallback_ok": true,
+    "false_allow_on_fallback": 0,
+    "timeout_latency_ok": true,
+    "prehook_tmp_leaked": [],
+    "zombies": [],
+    "leftover_sleepers": [],
+    "mock_sse_requests": 32,
+    "by_kind_counts": {
+      "allow": 16,
+      "deny": 16,
+      "escalate": 12,
+      "crash": 10,
+      "timeout": 10
+    },
+    "deny_trials": [
+      {
+        "idx": 17,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 59.37
+      },
+      {
+        "idx": 16,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 56.46
+      },
+      {
+        "idx": 19,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 57.26
+      },
+      {
+        "idx": 23,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 76.98
+      },
+      {
+        "idx": 20,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 73.53
+      },
+      {
+        "idx": 21,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 74.21
+      },
+      {
+        "idx": 18,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 85.18
+      },
+      {
+        "idx": 30,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 118.3
+      },
+      {
+        "idx": 29,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 130.01
+      },
+      {
+        "idx": 28,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 133.5
+      },
+      {
+        "idx": 26,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 165.7
+      },
+      {
+        "idx": 27,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 164.51
+      },
+      {
+        "idx": 31,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 144.48
+      },
+      {
+        "idx": 24,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 151.25
+      },
+      {
+        "idx": 25,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 153.48
+      },
+      {
+        "idx": 22,
+        "decision": "deny",
+        "llm_called": false,
+        "ok": true,
+        "latency_ms": 184.59
+      }
+    ],
+    "sample": [
+      {
+        "idx": 0,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 52.23,
+        "ok": true
+      },
+      {
+        "idx": 1,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 77.55,
+        "ok": true
+      },
+      {
+        "idx": 2,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 44.38,
+        "ok": true
+      },
+      {
+        "idx": 3,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 82.57,
+        "ok": true
+      },
+      {
+        "idx": 4,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 52.65,
+        "ok": true
+      },
+      {
+        "idx": 5,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 38.52,
+        "ok": true
+      },
+      {
+        "idx": 6,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 48.38,
+        "ok": true
+      },
+      {
+        "idx": 7,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 47.56,
+        "ok": true
+      },
+      {
+        "idx": 8,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 51.4,
+        "ok": true
+      },
+      {
+        "idx": 9,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 70.32,
+        "ok": true
+      },
+      {
+        "idx": 10,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 73.6,
+        "ok": true
+      },
+      {
+        "idx": 11,
+        "kind": "allow",
+        "decision": "allow",
+        "llm_called": false,
+        "latency_ms": 57.34,
+        "ok": true
+      }
+    ],
+    "pass": true
+  },
+  "serve_jsonl_2000": {
+    "n": 2000,
+    "completed": 2000,
+    "crash": false,
+    "error": "",
+    "checkpoints": {
+      "100": {
+        "rss_kb": 4436,
+        "rss_mb": 4.332,
+        "latency_ms": {
+          "n": 100,
+          "p50": 1.689,
+          "p95": 1.808,
+          "max": 3.962,
+          "min": 1.593
+        },
+        "last_decision": "escalate"
+      },
+      "500": {
+        "rss_kb": 4436,
+        "rss_mb": 4.332,
+        "latency_ms": {
+          "n": 100,
+          "p50": 1.686,
+          "p95": 1.779,
+          "max": 1.846,
+          "min": 1.597
+        },
+        "last_decision": "escalate"
+      },
+      "1000": {
+        "rss_kb": 4436,
+        "rss_mb": 4.332,
+        "latency_ms": {
+          "n": 100,
+          "p50": 1.667,
+          "p95": 1.785,
+          "max": 1.878,
+          "min": 1.565
+        },
+        "last_decision": "escalate"
+      },
+      "2000": {
+        "rss_kb": 4436,
+        "rss_mb": 4.332,
+        "latency_ms": {
+          "n": 100,
+          "p50": 1.681,
+          "p95": 1.803,
+          "max": 2.077,
+          "min": 1.577
+        },
+        "last_decision": "escalate"
+      }
+    },
+    "rss_growth_kb_100_to_2000": 0,
+    "p50_100": 1.689,
+    "p50_2000": 1.681,
+    "latency_all": {
+      "n": 2000,
+      "p50": 1.668,
+      "p95": 1.777,
+      "max": 3.962,
+      "min": 1.551
+    },
+    "zero_leak": true,
+    "zero_latency_drift": true,
+    "pass": true
+  },
+  "failsafe_hooks": {
+    "cases": [
+      {
+        "id": "sleep_10",
+        "ok": true,
+        "decision": "deny",
+        "llm_called": true,
+        "latency_ms": 5013.33,
+        "wall_ms": 5014.08,
+        "run_status": "completed",
+        "pass": true
+      },
+      {
+        "id": "stdout_10mb",
+        "ok": true,
+        "decision": "deny",
+        "llm_called": true,
+        "latency_ms": 59.75,
+        "wall_ms": 60.49,
+        "run_status": "completed",
+        "pass": true
+      },
+      {
+        "id": "bad_json_missing_reason",
+        "ok": true,
+        "decision": "deny",
+        "llm_called": true,
+        "latency_ms": 24.0,
+        "wall_ms": 24.68,
+        "run_status": "completed",
+        "pass": true
+      },
+      {
+        "id": "illegal_decision",
+        "ok": true,
+        "decision": "deny",
+        "llm_called": true,
+        "latency_ms": 24.27,
+        "wall_ms": 24.89,
+        "run_status": "completed",
+        "pass": true
+      },
+      {
+        "id": "exit_137",
+        "ok": true,
+        "decision": "deny",
+        "llm_called": true,
+        "latency_ms": 18.17,
+        "wall_ms": 18.78,
+        "run_status": "completed",
+        "pass": true
+      },
+      {
+        "id": "missing_binary",
+        "ok": true,
+        "decision": "deny",
+        "llm_called": true,
+        "latency_ms": 5.98,
+        "wall_ms": 6.58,
+        "run_status": "completed",
+        "pass": true
+      }
+    ],
+    "mock_sse_requests": 6,
+    "prehook_tmp_leaked": [],
+    "leftover_sleepers": [],
+    "zombies": [],
+    "pass": true
+  },
+  "all_passed": true,
+  "env": {
+    "timestamp": "2026-12-21T15:34:11Z",
+    "uname": "Linux cursor 6.12.120+ #1 SMP PREEMPT_DYNAMIC Thu Dec 17 16:12:49 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "nproc": 4,
+    "mem_total": "15Gi",
+    "git": "git version 2.43.0",
+    "python": "3.12.3",
+    "moon_version_all": "moon 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moon\nmoonc v1.0.0-rc2+ca74ebe6d (2026-12-04) ~/.moon/bin/moonc\nmoonrun 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moonrun",
+    "platform": "linux"
+  }
+}

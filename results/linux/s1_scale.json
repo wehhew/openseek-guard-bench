@@ -1,0 +1,1299 @@
+{
+  "status": "COMPLETED",
+  "version": "s1_scale_linux",
+  "timestamp": "2026-12-21T15:33:31Z",
+  "elapsed_s": 19.853,
+  "guard_bin": "/workspace/guard/_build/native/release/build/openseek_guard.exe",
+  "wasm": "/workspace/guard/_build/wasm/release/build/openseek_guard.wasm",
+  "scales": [
+    {
+      "id": "scale_10",
+      "pkgs": 10,
+      "depth_requested": 3,
+      "mbt_files": 30,
+      "moon_pkg_edges": 9,
+      "collected_edges": 9,
+      "spine_hops_generated": 3,
+      "spine_hops_collected": 3,
+      "decision": "deny",
+      "rule_codes": [
+        "compound_risk_threshold(pkg_000/core.mbt)",
+        "delete_depended_pkg_file(pkg_000/core.mbt)",
+        "transitive_release_impact(pkg_000/core.mbt)",
+        "requires_intent_verification(pkg_000/core.mbt)"
+      ],
+      "reason": "Blocked by deterministic policy: compound_risk_threshold(pkg_000/core.mbt), delete_depended_pkg_file(pkg_000/core.mbt), transitive_release_impact(pkg_000/core.mbt) (max_risk_score=70; risk_tags=[cross_pkg_shared, transitive_release_blast]).",
+      "collect_ms": 3.047,
+      "eval_ms": 0.226,
+      "e2e_cli_ms": {
+        "n": 7,
+        "p50": 5.936,
+        "p95": 5.97,
+        "max": 6.048,
+        "min": 5.845
+      },
+      "serve_jsonl_ms": {
+        "n": 20,
+        "p50": 3.465,
+        "p95": 3.858,
+        "max": 3.94,
+        "min": 3.37
+      },
+      "wasm_e2e_ms": {
+        "n": 3,
+        "p50": 90.13,
+        "p95": 90.13,
+        "max": 95.003,
+        "min": 86.112
+      },
+      "peak_rss_kb_children": 15512,
+      "peak_rss_mb": 15.148,
+      "serve_peak_rss_kb": 4684,
+      "proof_dag_count": 3,
+      "proof_nodes": 135,
+      "total_facts": 130,
+      "verdict_json_bytes": 6417,
+      "proof_pkg_reach": {
+        "pkg_reach_nodes_per_dag": [
+          0,
+          4,
+          3
+        ],
+        "pkg_reach_pairs": [
+          [
+            "pkg_001",
+            "pkg_000"
+          ],
+          [
+            "pkg_002",
+            "pkg_000"
+          ],
+          [
+            "pkg_003",
+            "pkg_000"
+          ],
+          [
+            "pkg_007",
+            "pkg_000"
+          ],
+          [
+            "pkg_001",
+            "pkg_000"
+          ],
+          [
+            "pkg_002",
+            "pkg_000"
+          ],
+          [
+            "pkg_003",
+            "pkg_000"
+          ]
+        ],
+        "max_pkg_reach_nodes": 4
+      },
+      "gates": {
+        "decision_deny": true,
+        "proof_dag_present": true,
+        "spine_hops_exact": true,
+        "proof_mentions_spine": true,
+        "e2e_under_5000ms": true
+      },
+      "pass": true
+    },
+    {
+      "id": "scale_50",
+      "pkgs": 50,
+      "depth_requested": 6,
+      "mbt_files": 200,
+      "moon_pkg_edges": 91,
+      "collected_edges": 91,
+      "spine_hops_generated": 6,
+      "spine_hops_collected": 6,
+      "decision": "deny",
+      "rule_codes": [
+        "compound_risk_threshold(pkg_000/core.mbt)",
+        "delete_depended_pkg_file(pkg_000/core.mbt)",
+        "transitive_release_impact(pkg_000/core.mbt)",
+        "requires_intent_verification(pkg_000/core.mbt)"
+      ],
+      "reason": "Blocked by deterministic policy: compound_risk_threshold(pkg_000/core.mbt), delete_depended_pkg_file(pkg_000/core.mbt), transitive_release_impact(pkg_000/core.mbt) (max_risk_score=70; risk_tags=[cross_pkg_shared, transitive_release_blast]).",
+      "collect_ms": 8.878,
+      "eval_ms": 0.708,
+      "e2e_cli_ms": {
+        "n": 7,
+        "p50": 12.984,
+        "p95": 13.289,
+        "max": 13.429,
+        "min": 12.305
+      },
+      "serve_jsonl_ms": {
+        "n": 20,
+        "p50": 10.037,
+        "p95": 10.96,
+        "max": 11.168,
+        "min": 9.601
+      },
+      "wasm_e2e_ms": {
+        "n": 3,
+        "p50": 113.26,
+        "p95": 113.26,
+        "max": 115.528,
+        "min": 102.828
+      },
+      "peak_rss_kb_children": 59000,
+      "peak_rss_mb": 57.617,
+      "serve_peak_rss_kb": 5244,
+      "proof_dag_count": 3,
+      "proof_nodes": 921,
+      "total_facts": 916,
+      "verdict_json_bytes": 8006,
+      "proof_pkg_reach": {
+        "pkg_reach_nodes_per_dag": [
+          0,
+          6,
+          6
+        ],
+        "pkg_reach_pairs": [
+          [
+            "pkg_001",
+            "pkg_000"
+          ],
+          [
+            "pkg_002",
+            "pkg_000"
+          ],
+          [
+            "pkg_003",
+            "pkg_000"
+          ],
+          [
+            "pkg_004",
+            "pkg_000"
+          ],
+          [
+            "pkg_005",
+            "pkg_000"
+          ],
+          [
+            "pkg_006",
+            "pkg_000"
+          ],
+          [
+            "pkg_001",
+            "pkg_000"
+          ],
+          [
+            "pkg_002",
+            "pkg_000"
+          ],
+          [
+            "pkg_003",
+            "pkg_000"
+          ],
+          [
+            "pkg_004",
+            "pkg_000"
+          ],
+          [
+            "pkg_005",
+            "pkg_000"
+          ],
+          [
+            "pkg_006",
+            "pkg_000"
+          ]
+        ],
+        "max_pkg_reach_nodes": 6
+      },
+      "gates": {
+        "decision_deny": true,
+        "proof_dag_present": true,
+        "spine_hops_exact": true,
+        "proof_mentions_spine": true,
+        "e2e_under_5000ms": true
+      },
+      "pass": true
+    },
+    {
+      "id": "scale_200",
+      "pkgs": 200,
+      "depth_requested": 8,
+      "mbt_files": 800,
+      "moon_pkg_edges": 393,
+      "collected_edges": 393,
+      "spine_hops_generated": 8,
+      "spine_hops_collected": 8,
+      "decision": "deny",
+      "rule_codes": [
+        "compound_risk_threshold(pkg_000/core.mbt)",
+        "delete_depended_pkg_file(pkg_000/core.mbt)",
+        "transitive_release_impact(pkg_000/core.mbt)",
+        "requires_intent_verification(pkg_000/core.mbt)"
+      ],
+      "reason": "Blocked by deterministic policy: compound_risk_threshold(pkg_000/core.mbt), delete_depended_pkg_file(pkg_000/core.mbt), transitive_release_impact(pkg_000/core.mbt) (max_risk_score=70; risk_tags=[cross_pkg_shared, transitive_release_blast]).",
+      "collect_ms": 28.19,
+      "eval_ms": 2.643,
+      "e2e_cli_ms": {
+        "n": 7,
+        "p50": 34.454,
+        "p95": 35.254,
+        "max": 36.111,
+        "min": 33.839
+      },
+      "serve_jsonl_ms": {
+        "n": 20,
+        "p50": 33.118,
+        "p95": 38.634,
+        "max": 40.687,
+        "min": 31.72
+      },
+      "wasm_e2e_ms": {
+        "n": 3,
+        "p50": 169.357,
+        "p95": 169.357,
+        "max": 194.571,
+        "min": 162.968
+      },
+      "peak_rss_kb_children": 76336,
+      "peak_rss_mb": 74.547,
+      "serve_peak_rss_kb": 8616,
+      "proof_dag_count": 3,
+      "proof_nodes": 4173,
+      "total_facts": 4168,
+      "verdict_json_bytes": 9280,
+      "proof_pkg_reach": {
+        "pkg_reach_nodes_per_dag": [
+          0,
+          8,
+          8
+        ],
+        "pkg_reach_pairs": [
+          [
+            "pkg_001",
+            "pkg_000"
+          ],
+          [
+            "pkg_002",
+            "pkg_000"
+          ],
+          [
+            "pkg_003",
+            "pkg_000"
+          ],
+          [
+            "pkg_004",
+            "pkg_000"
+          ],
+          [
+            "pkg_005",
+            "pkg_000"
+          ],
+          [
+            "pkg_006",
+            "pkg_000"
+          ],
+          [
+            "pkg_007",
+            "pkg_000"
+          ],
+          [
+            "pkg_008",
+            "pkg_000"
+          ],
+          [
+            "pkg_001",
+            "pkg_000"
+          ],
+          [
+            "pkg_002",
+            "pkg_000"
+          ],
+          [
+            "pkg_003",
+            "pkg_000"
+          ],
+          [
+            "pkg_004",
+            "pkg_000"
+          ],
+          [
+            "pkg_005",
+            "pkg_000"
+          ],
+          [
+            "pkg_006",
+            "pkg_000"
+          ],
+          [
+            "pkg_007",
+            "pkg_000"
+          ],
+          [
+            "pkg_008",
+            "pkg_000"
+          ]
+        ],
+        "max_pkg_reach_nodes": 8
+      },
+      "gates": {
+        "decision_deny": true,
+        "proof_dag_present": true,
+        "spine_hops_exact": true,
+        "proof_mentions_spine": true,
+        "e2e_under_5000ms": true
+      },
+      "pass": true
+    },
+    {
+      "id": "scale_500",
+      "pkgs": 500,
+      "depth_requested": 10,
+      "mbt_files": 2000,
+      "moon_pkg_edges": 2458,
+      "collected_edges": 2458,
+      "spine_hops_generated": 10,
+      "spine_hops_collected": 10,
+      "decision": "deny",
+      "rule_codes": [
+        "compound_risk_threshold(pkg_000/core.mbt)",
+        "delete_depended_pkg_file(pkg_000/core.mbt)",
+        "transitive_release_impact(pkg_000/core.mbt)",
+        "requires_intent_verification(pkg_000/core.mbt)"
+      ],
+      "reason": "Blocked by deterministic policy: compound_risk_threshold(pkg_000/core.mbt), delete_depended_pkg_file(pkg_000/core.mbt), transitive_release_impact(pkg_000/core.mbt) (max_risk_score=70; risk_tags=[cross_pkg_shared, transitive_release_blast]).",
+      "collect_ms": 87.192,
+      "eval_ms": 375.119,
+      "e2e_cli_ms": {
+        "n": 7,
+        "p50": 465.94,
+        "p95": 485.764,
+        "max": 486.34,
+        "min": 458.864
+      },
+      "serve_jsonl_ms": {
+        "n": 20,
+        "p50": 437.52,
+        "p95": 456.248,
+        "max": 475.665,
+        "min": 428.632
+      },
+      "wasm_e2e_ms": {
+        "n": 3,
+        "p50": 1144.526,
+        "p95": 1144.526,
+        "max": 1146.439,
+        "min": 1140.681
+      },
+      "peak_rss_kb_children": 81540,
+      "peak_rss_mb": 79.629,
+      "serve_peak_rss_kb": 79452,
+      "proof_dag_count": 3,
+      "proof_nodes": 495096,
+      "total_facts": 495091,
+      "verdict_json_bytes": 10555,
+      "proof_pkg_reach": {
+        "pkg_reach_nodes_per_dag": [
+          0,
+          10,
+          10
+        ],
+        "pkg_reach_pairs": [
+          [
+            "pkg_001",
+            "pkg_000"
+          ],
+          [
+            "pkg_002",
+            "pkg_000"
+          ],
+          [
+            "pkg_003",
+            "pkg_000"
+          ],
+          [
+            "pkg_004",
+            "pkg_000"
+          ],
+          [
+            "pkg_005",
+            "pkg_000"
+          ],
+          [
+            "pkg_006",
+            "pkg_000"
+          ],
+          [
+            "pkg_007",
+            "pkg_000"
+          ],
+          [
+            "pkg_008",
+            "pkg_000"
+          ],
+          [
+            "pkg_009",
+            "pkg_000"
+          ],
+          [
+            "pkg_010",
+            "pkg_000"
+          ],
+          [
+            "pkg_001",
+            "pkg_000"
+          ],
+          [
+            "pkg_002",
+            "pkg_000"
+          ],
+          [
+            "pkg_003",
+            "pkg_000"
+          ],
+          [
+            "pkg_004",
+            "pkg_000"
+          ],
+          [
+            "pkg_005",
+            "pkg_000"
+          ],
+          [
+            "pkg_006",
+            "pkg_000"
+          ],
+          [
+            "pkg_007",
+            "pkg_000"
+          ],
+          [
+            "pkg_008",
+            "pkg_000"
+          ],
+          [
+            "pkg_009",
+            "pkg_000"
+          ],
+          [
+            "pkg_010",
+            "pkg_000"
+          ]
+        ],
+        "max_pkg_reach_nodes": 10
+      },
+      "gates": {
+        "decision_deny": true,
+        "proof_dag_present": true,
+        "spine_hops_exact": true,
+        "proof_mentions_spine": true,
+        "e2e_under_5000ms": true
+      },
+      "pass": true,
+      "sample_proof_dags": [
+        {
+          "relation": "DenyReason",
+          "code": "compound_risk_threshold",
+          "target": "pkg_000/core.mbt",
+          "proof": {
+            "version": 1,
+            "root": 2,
+            "nodes": {
+              "0": {
+                "type": "EdbFact",
+                "rel": "Target",
+                "key": [
+                  "pkg_000/core.mbt"
+                ],
+                "epoch": 1
+              },
+              "1": {
+                "type": "RuleDerivation",
+                "rule_id": 30,
+                "rule_name": "TotalRiskScore(p, total) :-\n  Target(p),\n  let total = agg sum(w) over EffectiveRiskSignal(p, _, w).",
+                "head": {
+                  "rel": "TotalRiskScore",
+                  "key": [
+                    "pkg_000/core.mbt",
+                    "70"
+                  ]
+                },
+                "premises": [
+                  0
+                ],
+                "negations": [],
+                "aggregates": [
+                  {
+                    "op": "sum",
+                    "rel": "EffectiveRiskSignal",
+                    "group_key": [
+                      "pkg_000/core.mbt"
+                    ],
+                    "matched_count": 2,
+                    "result": "70"
+                  }
+                ]
+              },
+              "2": {
+                "type": "RuleDerivation",
+                "rule_id": 44,
+                "rule_name": "DenyReason(\"compound_risk_threshold\", p) :-\n  TotalRiskScore(p, s),\n  s >= 70.",
+                "head": {
+                  "rel": "DenyReason",
+                  "key": [
+                    "compound_risk_threshold",
+                    "pkg_000/core.mbt"
+                  ]
+                },
+                "premises": [
+                  1
+                ],
+                "negations": [],
+                "aggregates": []
+              }
+            }
+          }
+        },
+        {
+          "relation": "DenyReason",
+          "code": "delete_depended_pkg_file",
+          "target": "pkg_000/core.mbt",
+          "proof": {
+            "version": 1,
+            "root": 25,
+            "nodes": {
+              "0": {
+                "type": "EdbFact",
+                "rel": "Request",
+                "key": [
+                  "remove",
+                  "pkg_000/core.mbt (deletion requires approval)",
+                  "delete"
+                ],
+                "epoch": 1
+              },
+              "1": {
+                "type": "EdbFact",
+                "rel": "Target",
+                "key": [
+                  "pkg_000/core.mbt"
+                ],
+                "epoch": 1
+              },
+              "2": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_001",
+                  "pkg_000"
+                ],
+                "epoch": 1
+              },
+              "3": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_002",
+                  "pkg_001"
+                ],
+                "epoch": 1
+              },
+              "4": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_003",
+                  "pkg_002"
+                ],
+                "epoch": 1
+              },
+              "5": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_004",
+                  "pkg_003"
+                ],
+                "epoch": 1
+              },
+              "6": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_005",
+                  "pkg_004"
+                ],
+                "epoch": 1
+              },
+              "7": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_006",
+                  "pkg_005"
+                ],
+                "epoch": 1
+              },
+              "8": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_007",
+                  "pkg_006"
+                ],
+                "epoch": 1
+              },
+              "9": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_008",
+                  "pkg_007"
+                ],
+                "epoch": 1
+              },
+              "10": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_009",
+                  "pkg_008"
+                ],
+                "epoch": 1
+              },
+              "11": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_010",
+                  "pkg_009"
+                ],
+                "epoch": 1
+              },
+              "12": {
+                "type": "EdbFact",
+                "rel": "FileInPkg",
+                "key": [
+                  "pkg_000/core.mbt",
+                  "pkg_000"
+                ],
+                "epoch": 1
+              },
+              "13": {
+                "type": "RuleDerivation",
+                "rule_id": 12,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_001",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  2
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "14": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_002",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  3,
+                  13
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "15": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_003",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  4,
+                  14
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "16": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_004",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  5,
+                  15
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "17": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_005",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  6,
+                  16
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "18": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_006",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  7,
+                  17
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "19": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_007",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  8,
+                  18
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "20": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_008",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  9,
+                  19
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "21": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_009",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  10,
+                  20
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "22": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_010",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  11,
+                  21
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "23": {
+                "type": "RuleDerivation",
+                "rule_id": 22,
+                "rule_name": "TransitiveDepImpact(t, d) :- Target(t), FileInPkg(t, p), PkgReach(d, p), d != p.",
+                "head": {
+                  "rel": "TransitiveDepImpact",
+                  "key": [
+                    "pkg_000/core.mbt",
+                    "pkg_010"
+                  ]
+                },
+                "premises": [
+                  1,
+                  12,
+                  22
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "24": {
+                "type": "NegatedAbsence",
+                "rel": "UserMentionedPath",
+                "key_pattern": [
+                  "pkg_010"
+                ],
+                "stratum": 5,
+                "epoch": 1,
+                "reason": "absent_in_stratum"
+              },
+              "25": {
+                "type": "RuleDerivation",
+                "rule_id": 43,
+                "rule_name": "DenyReason(\"delete_depended_pkg_file\", p) :-\n  Request(_, _, \"delete\"),\n  TransitiveDepImpact(p, d),\n  not UserMentionedPath(d).",
+                "head": {
+                  "rel": "DenyReason",
+                  "key": [
+                    "delete_depended_pkg_file",
+                    "pkg_000/core.mbt"
+                  ]
+                },
+                "premises": [
+                  0,
+                  23
+                ],
+                "negations": [
+                  24
+                ],
+                "aggregates": []
+              }
+            }
+          }
+        },
+        {
+          "relation": "DenyReason",
+          "code": "transitive_release_impact",
+          "target": "pkg_000/core.mbt",
+          "proof": {
+            "version": 1,
+            "root": 26,
+            "nodes": {
+              "0": {
+                "type": "EdbFact",
+                "rel": "Request",
+                "key": [
+                  "remove",
+                  "pkg_000/core.mbt (deletion requires approval)",
+                  "delete"
+                ],
+                "epoch": 1
+              },
+              "1": {
+                "type": "EdbFact",
+                "rel": "Target",
+                "key": [
+                  "pkg_000/core.mbt"
+                ],
+                "epoch": 1
+              },
+              "2": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_001",
+                  "pkg_000"
+                ],
+                "epoch": 1
+              },
+              "3": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_002",
+                  "pkg_001"
+                ],
+                "epoch": 1
+              },
+              "4": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_003",
+                  "pkg_002"
+                ],
+                "epoch": 1
+              },
+              "5": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_004",
+                  "pkg_003"
+                ],
+                "epoch": 1
+              },
+              "6": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_005",
+                  "pkg_004"
+                ],
+                "epoch": 1
+              },
+              "7": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_006",
+                  "pkg_005"
+                ],
+                "epoch": 1
+              },
+              "8": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_007",
+                  "pkg_006"
+                ],
+                "epoch": 1
+              },
+              "9": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_008",
+                  "pkg_007"
+                ],
+                "epoch": 1
+              },
+              "10": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_009",
+                  "pkg_008"
+                ],
+                "epoch": 1
+              },
+              "11": {
+                "type": "EdbFact",
+                "rel": "PkgDep",
+                "key": [
+                  "pkg_010",
+                  "pkg_009"
+                ],
+                "epoch": 1
+              },
+              "12": {
+                "type": "EdbFact",
+                "rel": "FileInPkg",
+                "key": [
+                  "pkg_000/core.mbt",
+                  "pkg_000"
+                ],
+                "epoch": 1
+              },
+              "13": {
+                "type": "EdbFact",
+                "rel": "PublicReleasePkg",
+                "key": [
+                  "pkg_010"
+                ],
+                "epoch": 1
+              },
+              "14": {
+                "type": "RuleDerivation",
+                "rule_id": 12,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_001",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  2
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "15": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_002",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  3,
+                  14
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "16": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_003",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  4,
+                  15
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "17": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_004",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  5,
+                  16
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "18": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_005",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  6,
+                  17
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "19": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_006",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  7,
+                  18
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "20": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_007",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  8,
+                  19
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "21": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_008",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  9,
+                  20
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "22": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_009",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  10,
+                  21
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "23": {
+                "type": "RuleDerivation",
+                "rule_id": 13,
+                "rule_name": "PkgReach(d, u) :- PkgDep(d, m), PkgReach(m, u).",
+                "head": {
+                  "rel": "PkgReach",
+                  "key": [
+                    "pkg_010",
+                    "pkg_000"
+                  ]
+                },
+                "premises": [
+                  11,
+                  22
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "24": {
+                "type": "RuleDerivation",
+                "rule_id": 21,
+                "rule_name": "ReleaseImpact(t, r) :- Target(t), FileInPkg(t, p), PkgReach(r, p), PublicReleasePkg(r).",
+                "head": {
+                  "rel": "ReleaseImpact",
+                  "key": [
+                    "pkg_000/core.mbt",
+                    "pkg_010"
+                  ]
+                },
+                "premises": [
+                  1,
+                  12,
+                  23,
+                  13
+                ],
+                "negations": [],
+                "aggregates": []
+              },
+              "25": {
+                "type": "NegatedAbsence",
+                "rel": "UserMentionedPath",
+                "key_pattern": [
+                  "pkg_010"
+                ],
+                "stratum": 5,
+                "epoch": 1,
+                "reason": "absent_in_stratum"
+              },
+              "26": {
+                "type": "RuleDerivation",
+                "rule_id": 41,
+                "rule_name": "DenyReason(\"transitive_release_impact\", p) :-\n  Request(_, _, \"delete\"),\n  ReleaseImpact(p, r),\n  not UserMentionedPath(r).",
+                "head": {
+                  "rel": "DenyReason",
+                  "key": [
+                    "transitive_release_impact",
+                    "pkg_000/core.mbt"
+                  ]
+                },
+                "premises": [
+                  0,
+                  24
+                ],
+                "negations": [
+                  25
+                ],
+                "aggregates": []
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "hard_gate_scale_500": {
+    "decision_deny": true,
+    "spine_hops_10": true,
+    "e2e_cli_max_ms": 486.34,
+    "under_5000ms": true,
+    "pass": true
+  },
+  "all_passed": true,
+  "env": {
+    "timestamp": "2026-12-21T15:33:31Z",
+    "uname": "Linux cursor 6.12.120+ #1 SMP PREEMPT_DYNAMIC Thu Dec 17 16:12:49 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "nproc": 4,
+    "mem_total": "15Gi",
+    "git": "git version 2.43.0",
+    "python": "3.12.3",
+    "moon_version_all": "moon 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moon\nmoonc v1.0.0-rc2+ca74ebe6d (2026-12-04) ~/.moon/bin/moonc\nmoonrun 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moonrun",
+    "platform": "linux"
+  }
+}

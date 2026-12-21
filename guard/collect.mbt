@@ -676,7 +676,9 @@ fn parse_review_request(req_json : Json) -> ParsedRequest {
 
 ///|
 async fn run_git_ro(ws : String, args : Array[String]) -> (Int32, String) {
-  let full_args : Array[String] = ["--no-optional-locks"]
+  let full_args : Array[String] = [
+    "--no-optional-locks", "-c", "core.quotepath=false",
+  ]
   for a in args {
     full_args.push(a)
   }
@@ -699,11 +701,54 @@ async fn run_git_ro(ws : String, args : Array[String]) -> (Int32, String) {
 ///|
 fn unquote_git_path(s : String) -> String {
   let t = s.trim_end(chars="\r").to_owned()
-  if t.length() >= 2 && t.has_prefix("\"") && t.has_suffix("\"") {
-    t[1:t.length() - 1].to_owned()
-  } else {
-    t
+  if !(t.length() >= 2 && t.has_prefix("\"") && t.has_suffix("\"")) {
+    return t
   }
+  // Git C-style quoting: \" \\ \t \n \r and octal UTF-8 bytes (\346\265\213...).
+  let inner = t[1:t.length() - 1].to_owned()
+  let chars = inner.to_array()
+  let bytes : Array[Byte] = []
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] != '\\' {
+      let encoded = @utf8.encode(chars[i].to_string())
+      for b in encoded {
+        bytes.push(b)
+      }
+      i += 1
+      continue
+    }
+    i += 1
+    if i >= chars.length() {
+      bytes.push(b'\\')
+      break
+    }
+    let c = chars[i]
+    if c >= '0' && c <= '7' {
+      let mut val = 0
+      let mut n = 0
+      while n < 3 && i < chars.length() && chars[i] >= '0' && chars[i] <= '7' {
+        val = val * 8 + (chars[i].to_int() - '0'.to_int())
+        i += 1
+        n += 1
+      }
+      bytes.push(val.to_byte())
+    } else {
+      match c {
+        'n' => bytes.push(b'\n')
+        't' => bytes.push(b'\t')
+        'r' => bytes.push(b'\r')
+        _ => {
+          let encoded = @utf8.encode(c.to_string())
+          for b in encoded {
+            bytes.push(b)
+          }
+        }
+      }
+      i += 1
+    }
+  }
+  @utf8.decode_lossy(Bytes::from_array(bytes[:]))
 }
 
 ///|

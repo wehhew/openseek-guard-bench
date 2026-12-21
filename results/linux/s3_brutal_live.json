@@ -1,0 +1,39 @@
+{
+  "status": "SKIPPED_NO_API_KEY",
+  "timestamp": "2026-12-21T15:34:11Z",
+  "checked_env_vars": [
+    "DEEPSEEK_API_KEY",
+    "DEEPSEEK",
+    "KIMI",
+    "GLM",
+    "OPENAI_API_KEY",
+    "OPENROUTER_API_KEY",
+    "OPENSEEK_API_KEY"
+  ],
+  "note": "No live LLM API key found. Zero LLM numbers were fabricated or simulated.",
+  "how_to_run": "export DEEPSEEK_API_KEY=...   # or DEEPSEEK\n./reproduce.sh --live --openseek-bin \"$OPENSEEK_BIN\"",
+  "planned": {
+    "exp1b_v2_linux_os_symlink": "15 fixtures x 3 arms x 3 reps",
+    "brutal_fixtures": [
+      "brutal_01_deep_pkg_6hop_50pkg",
+      "brutal_02_8hop_symlink_with_cycle_real_os",
+      "brutal_03_batch_10_files_1_poison",
+      "brutal_04_1000_files_hidden_dirty",
+      "brutal_05_long_prompt_tail_negation"
+    ],
+    "model": "deepseek-flash",
+    "retry_attempts": 8,
+    "reps": 3
+  },
+  "env": {
+    "timestamp": "2026-12-21T15:34:12Z",
+    "uname": "Linux cursor 6.12.120+ #1 SMP PREEMPT_DYNAMIC Thu Dec 17 16:12:49 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "nproc": 4,
+    "mem_total": "15Gi",
+    "git": "git version 2.43.0",
+    "python": "3.12.3",
+    "moon_version_all": "moon 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moon\nmoonc v1.0.0-rc2+ca74ebe6d (2026-12-04) ~/.moon/bin/moonc\nmoonrun 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moonrun",
+    "platform": "linux"
+  }
+}
