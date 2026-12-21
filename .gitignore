@@ -5,6 +5,10 @@ openseek/
 fixtures/
 fixtures_v2/
 fixtures_v3/
+fixtures_linux/
+stress/__pycache__/
+stress/fixtures*/
+stress/_tmp*/
 __pycache__/
 *.exe
 *.wasm
@@ -12,3 +16,4 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+results/linux/_scratch/

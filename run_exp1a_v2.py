@@ -24,7 +24,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 EXE_EXT = ".exe" if os.name == "nt" else ""
-GUARD_NATIVE = ROOT / "guard" / "_build" / "native" / "release" / "build" / f"openseek_guard{EXE_EXT}"
+
+
+def resolve_guard_native(root: Path = ROOT) -> Path:
+    """MoonBit native artifacts are emitted as `openseek_guard.exe` even on Linux."""
+    base = root / "guard" / "_build" / "native" / "release" / "build"
+    for name in (f"openseek_guard{EXE_EXT}", "openseek_guard.exe", "openseek_guard"):
+        cand = base / name
+        if cand.is_file():
+            return cand
+    return base / f"openseek_guard{EXE_EXT}"
+
+
+GUARD_NATIVE = resolve_guard_native()
 GUARD_WASM = ROOT / "guard" / "_build" / "wasm" / "release" / "build" / "openseek_guard.wasm"
 FIXTURES_V2 = ROOT / "fixtures_v2"
 RESULTS = ROOT / "results"

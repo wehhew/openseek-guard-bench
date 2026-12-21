@@ -37,6 +37,13 @@ chmod +x reproduce.sh
 
 Add `--skip-wasm` if `moonrun` is not installed in your environment.
 
+Linux one-shot (S0–S2 offline; `--live` runs S0-live + S3 when `DEEPSEEK_API_KEY` or `DEEPSEEK` is set):
+
+```bash
+export OPENSEEK_DIR=/path/to/openseek   # or OPENSEEK_BIN=/path/to/openseek
+./reproduce.sh --offline
+```
+
 ### 3. Live 3-arm A/B run (Exp 1B v2)
 
 ```bash
@@ -55,3 +62,4 @@ export DEEPSEEK="<your-api-key>"
   - `Treatment-DenyOnly` (`--deny-only`): **`45/45`**, `373,957` tokens (**`-57.8%`**), `210.67 s` wall (**`-56.2%`**), P50 `4.49 s`.
   - `Treatment-Full` (`--with-repo-allow`): **`45/45`**, `171,732` tokens (**`-80.6%`**), `95.48 s` wall (**`-80.1%`**), P50 **`234 ms`** (**`34.0×`**).
 - On Linux with real working-tree OS symlinks, `run_exp1a_v3.py` preserves Git index mode-`120000` symlinks to match the original fixtures identically.
+- Linux stress suites S0–S3 live under [`stress/`](stress/) and write measured artifacts to [`results/linux/`](results/linux/). See [`results/linux/LINUX_STRESS_REPORT.md`](results/linux/LINUX_STRESS_REPORT.md). `--offline` runs S0-offline + S1 + S2; `--live` additionally runs S0-live + S3 and requires `DEEPSEEK_API_KEY` or `DEEPSEEK`. Recorded Linux live (`deepseek-flash`, 3 reps, real OS symlinks, 0 infra failures): Exp 1B v2 Baseline `43/45` with `2` false allows on `mbtx_02`; both treatment arms `45/45`. Brutal-5 Baseline `9/15` with `5` false allows; both treatment arms `15/15`.

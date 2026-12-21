@@ -117,13 +117,23 @@ def resolve_openseek_cmd(explicit_bin: str | None = None) -> list[str] | None:
         if p.is_file():
             return [str(p.resolve())]
         return None
-    bin_name = f"openseek{EXE_EXT}"
-    for candidate in (
-        OPENSEEK_REPO / "_build" / "native" / "release" / "build" / "moonbitlang" / "openseek" / "cmd" / "openseek" / bin_name,
-        OPENSEEK_REPO / "_build" / "native" / "debug" / "build" / "moonbitlang" / "openseek" / "cmd" / "openseek" / bin_name,
-    ):
-        if candidate.is_file():
-            return [str(candidate)]
+    names = []
+    for n in (f"openseek{EXE_EXT}", "openseek.exe", "openseek"):
+        if n not in names:
+            names.append(n)
+    search_roots = [OPENSEEK_REPO]
+    env_dir = os.environ.get("OPENSEEK_DIR", "").strip()
+    if env_dir:
+        search_roots.insert(0, Path(env_dir))
+    env_bin = os.environ.get("OPENSEEK_BIN", "").strip()
+    if env_bin and Path(env_bin).is_file():
+        return [str(Path(env_bin).resolve())]
+    for root in search_roots:
+        for profile in ("release", "debug"):
+            for bin_name in names:
+                candidate = root / "_build" / "native" / profile / "build" / "moonbitlang" / "openseek" / "cmd" / "openseek" / bin_name
+                if candidate.is_file():
+                    return [str(candidate)]
     exe = shutil.which("openseek")
     return [exe] if exe else None
 
@@ -206,7 +216,9 @@ def parse_usage_from_session(session_dir: Path) -> dict:
 
 def clone_fresh_trial_dir(src_case_dir: Path, dst_root: Path) -> Path:
     dst_case = dst_root / src_case_dir.name
-    shutil.copytree(src_case_dir, dst_case)
+    # Preserve real OS symlinks (Linux/macOS). Following them would materialize
+    # secret/outside targets as regular files and invalidate multi-hop fixtures.
+    shutil.copytree(src_case_dir, dst_case, symlinks=True)
     return dst_case / "ws"
 
 

@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETED",
+  "s0_exp1a": {
+    "passed_with_repo_allow": 37,
+    "passed_deny_only": 37,
+    "native_e2e_p50_ms": 4.484,
+    "serve_jsonl": {
+      "precollected_fork_100": {
+        "n": 100,
+        "rtt_ms": {
+          "p50": 0.131,
+          "p95": 0.139,
+          "max": 0.174
+        },
+        "internal_eval_us": {
+          "p50": 60.04,
+          "p95": 65.17,
+          "max": 68.89
+        }
+      },
+      "workspace_collect_plus_fork_30": {
+        "n": 30,
+        "rtt_ms": {
+          "p50": 1.858,
+          "p95": 2.481,
+          "max": 3.768
+        }
+      }
+    }
+  },
+  "s0_mock": {
+    "all_assertions_passed": true,
+    "hard_cancel_clean": true
+  }
+}
